@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICM Runtime - Autonomous Self-Healing Context Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dark-theme">
+  <!-- Top Glass Navigation Bar -->
+  <header class="glass-navbar">
+    <div class="nav-brand">
+      <div class="logo-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">ICM RUNTIME</span>
+        <span class="brand-subtitle">Autonomous Context Engineering [arXiv:2603.16021]</span>
+      </div>
+    </div>
+
+    <div class="nav-metrics">
+      <div class="metric-pill">
+        <span class="dot live-pulse"></span>
+        <span class="metric-label">Runtime:</span>
+        <span class="metric-val" id="runtimeStatus">Active</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Workspace:</span>
+        <span class="metric-val highlight" id="activeWorkspaceName">Loading...</span>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Efficiency:</span>
+        <span class="metric-val green" id="globalSavingsPct">88.3% Token Savings</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn btn-secondary" id="btnStats" onclick="toggleStatsModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        Layer Token Stats
+      </button>
+      <button class="btn btn-secondary" id="btnSelfHeal" onclick="openSelfHealingModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        Self-Healing Log
+      </button>
+      <button class="btn btn-primary" id="btnRunPipeline" onclick="triggerPipelineRun()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Run Pipeline
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Layout Grid -->
+  <main class="dashboard-grid">
+    <!-- Left Column: Pipeline DAG & 5-Layer Hierarchy -->
+    <section class="panel left-panel glass-card">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M3 9h3v6H3zM18 9h3v6h-3zM9 3h6v3H9zM9 18h6v3H9z"/></svg>
+          <h2>Pipeline Stages & DAG</h2>
+        </div>
+        <span class="badge" id="stageCountBadge">3 Stages</span>
+      </div>
+
+      <div class="stages-dag-container" id="stagesDagContainer">
+        <!-- Dynamically rendered stages -->
+      </div>
+
+      <!-- 5-Layer Hierarchy Reference Card -->
+      <div class="layer-hierarchy-card">
+        <div class="hierarchy-header">
+          <h3>The 5-Layer Context Hierarchy</h3>
+          <span class="info-tag">Figure 1 in Paper</span>
+        </div>
+        <div class="layer-item l0" title="CLAUDE.md / WORKSPACE.md">
+          <div class="layer-badge">L0</div>
+          <div class="layer-info">
+            <span class="layer-name">Workspace Identity & Map</span>
+            <span class="layer-scope">~800 tokens • Global routing</span>
+          </div>
+        </div>
+        <div class="layer-item l1" title="CONTEXT.md">
+          <div class="layer-badge">L1</div>
+          <div class="layer-info">
+            <span class="layer-name">Task Routing & Registry</span>
+            <span class="layer-scope">~300 tokens • Lifecycle navigation</span>
+          </div>
+        </div>
+        <div class="layer-item l2" title="stages/XX/CONTEXT.md">
+          <div class="layer-badge">L2</div>
+          <div class="layer-info">
+            <span class="layer-name">Stage Contract (Inputs/Process/Outputs)</span>
+            <span class="layer-scope">300–600 tokens • Control point</span>
+          </div>
+        </div>
+        <div class="layer-item l3" title="_config/, references/, shared/">
+          <div class="layer-badge">L3</div>
+          <div class="layer-info">
+            <span class="layer-name">Reference Material (The Factory)</span>
+            <span class="layer-scope">500–2k tokens • Stable style & rules</span>
+          </div>
+        </div>
+        <div class="layer-item l4" title="output/, inputs/">
+          <div class="layer-badge">L4</div>
+          <div class="layer-info">
+            <span class="layer-name">Working Artifacts (The Product)</span>
+            <span class="layer-scope">Varies • Per-run handoffs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Column: Active Stage Inspector, Live Editor & Review Gate -->
+    <section class="panel center-panel glass-card">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <h2 id="inspectorStageTitle">Stage Details & Review Gate</h2>
+        </div>
+        <div class="tab-pill-group">
+          <button class="tab-pill active" onclick="switchInspectorTab('artifacts')">Artifacts (L4)</button>
+          <button class="tab-pill" onclick="switchInspectorTab('contract')">Contract (L2)</button>
+          <button class="tab-pill" onclick="switchInspectorTab('provenance')">Provenance</button>
+        </div>
+      </div>
+
+      <div class="inspector-body">
+        <!-- Artifacts Tab -->
+        <div class="tab-pane active" id="tabArtifacts">
+          <div class="artifact-toolbar">
+            <div class="file-selector-group">
+              <label for="artifactSelect">Select Output File:</label>
+              <select id="artifactSelect" onchange="loadArtifactContent()"></select>
+            </div>
+            <div class="review-gate-actions">
+              <span class="review-status-tag" id="reviewGateStatus">Ready for Review</span>
+              <button class="btn btn-sm btn-primary" onclick="saveArtifactEdits()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save & Update Downstream
+              </button>
+            </div>
+          </div>
+          <div class="editor-container">
+            <textarea id="artifactEditor" placeholder="Stage artifact content will appear here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Contract Tab -->
+        <div class="tab-pane" id="tabContract">
+          <div class="markdown-preview" id="contractMarkdownPreview"></div>
+        </div>
+
+        <!-- Provenance Tab -->
+        <div class="tab-pane" id="tabProvenance">
+          <div class="provenance-header">
+            <h3>Source Provenance Markers</h3>
+            <p>Every block in the output is mapped to its originating Layer 2 instruction or Layer 3 reference rule.</p>
+          </div>
+          <div class="provenance-list" id="provenanceListContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Token Composition Chart & Autonomous Self-Healing Monitor -->
+    <section class="panel right-panel glass-card">
+      <!-- Token Composition Chart matching Paper Figure 3 -->
+      <div class="sub-panel token-chart-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            <h2>Context Token Composition</h2>
+          </div>
+          <span class="badge green" id="chartSavingsBadge">88% Savings</span>
+        </div>
+
+        <div class="token-chart-wrap">
+          <div class="comparison-bar-wrap">
+            <div class="bar-label">Monolithic Prompt (~42k tokens):</div>
+            <div class="bar-track monolithic-track">
+              <div class="bar-segment seg-used" style="width: 12%;">Active (12%)</div>
+              <div class="bar-segment seg-unused" style="width: 88%;">Irrelevant / Polluted (88%)</div>
+            </div>
+          </div>
+
+          <div class="comparison-bar-wrap">
+            <div class="bar-label">ICM Scoped Context (Active Stage: <span id="currentStageTokenCount">4,920</span> tokens):</div>
+            <div class="bar-track icm-track" id="icmBarTrack">
+              <div class="bar-segment seg-l0-l2" id="barSegL0L2" style="width: 25%;" title="Layers 0-2 (Structural Routing)">L0-L2</div>
+              <div class="bar-segment seg-l3" id="barSegL3" style="width: 35%;" title="Layer 3 (Reference Factory)">L3 (Rules)</div>
+              <div class="bar-segment seg-l4" id="barSegL4" style="width: 40%;" title="Layer 4 (Working Artifacts)">L4 (Inputs)</div>
+            </div>
+          </div>
+
+          <div class="token-legend">
+            <span class="legend-item"><span class="legend-dot l0-l2"></span> L0-L2 Structural</span>
+            <span class="legend-item"><span class="legend-dot l3"></span> L3 Reference</span>
+            <span class="legend-item"><span class="legend-dot l4"></span> L4 Working</span>
+            <span class="legend-item"><span class="legend-dot unused"></span> Unused</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autonomous Self-Healing & Supervisory Console -->
+      <div class="sub-panel healing-console-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <h2>Self-Healing Supervisor</h2>
+          </div>
+          <span class="badge blue">Auto-Repair Active</span>
+        </div>
+
+        <div class="healing-stream" id="healingStreamConsole">
+          <div class="stream-entry info">
+            <span class="entry-time">00:00:00</span>
+            <span class="entry-msg">Supervisory controller initialized. Workspace integrity verified.</span>
+          </div>
+          <div class="stream-entry success">
+            <span class="entry-time">00:00:01</span>
+            <span class="entry-msg">Incremental Cache loaded. 5-Layer Scoper ready.</span>
+          </div>
+        </div>
+
+        <div class="healing-action-footer">
+          <button class="btn btn-sm btn-outline" onclick="simulateSelfHealingDemo()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+            Simulate Auto-Healing Repair
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Self-Healing Proposals Modal -->
+  <div class="modal-overlay" id="healingModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2>Continuous Learning & Self-Healing Proposals</h2>
+        <button class="close-btn" onclick="closeSelfHealingModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="healingModalBody">
+        <p>Loading longitudinal learning history...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Token Stats Modal -->
+  <div class="modal-overlay" id="statsModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2>Layer-by-Layer Token Efficiency Matrix</h2>
+        <button class="close-btn" onclick="closeStatsModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="statsModalBody">
+        <table class="data-table" id="tokenBreakdownTable">
+          <thead>
+            <tr>
+              <th>Stage ID</th>
+              <th>L0 (Identity)</th>
+              <th>L1 (Routing)</th>
+              <th>L2 (Contract)</th>
+              <th>L3 (Reference)</th>
+              <th>L4 (Working)</th>
+              <th>Total Scoped</th>
+              <th>Monolithic</th>
+              <th>Savings</th>
+            </tr>
+          </thead>
+          <tbody id="tokenBreakdownTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

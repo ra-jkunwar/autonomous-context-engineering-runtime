@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.icm_cache.json
+.icm_learning_history.json
+*.egg-info/
+dist/
+build/
+.env
+.venv/
+env/
+venv/

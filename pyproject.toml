@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icm-runtime"
+version = "1.0.0"
+description = "Autonomous Self-Healing Context Engineering Runtime based on Interpretable Context Methodology (ICM)"
+readme = "README.md"
+authors = [{ name = "Autonomous AI Systems" }]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "rich>=13.0.0",
+    "requests>=2.31.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "google-generativeai>=0.5.0",
+    "anthropic>=0.25.0",
+    "openai>=1.20.0",
+    "pypdf>=4.0.0",
+]
+
+[project.scripts]
+icm-runtime = "icm_runtime.cli.main:main"
