@@ -1,0 +1,42 @@
+[
+  {
+    "output_target": "production_report.md",
+    "section_or_line": "Executive Summary (L4)",
+    "source_layer": "L4_WORKING",
+    "source_file": "upstream_stage/output",
+    "source_identifier": "concept_document",
+    "snippet": "This document provides empirical research and narrative angles for the topic."
+  },
+  {
+    "output_target": "production_report.md",
+    "section_or_line": "Key Narrative Angles (L8)",
+    "source_layer": "L4_WORKING",
+    "source_file": "upstream_stage/output",
+    "source_identifier": "concept_architecture",
+    "snippet": "1. **The Architecture of Simplicity**: Replacing complex agent frameworks with f..."
+  },
+  {
+    "output_target": "production_report.md",
+    "section_or_line": "Supporting Data & Benchmarks (L13)",
+    "source_layer": "L4_WORKING",
+    "source_file": "upstream_stage/output",
+    "source_identifier": "concept_monolithic",
+    "snippet": "- Monolithic context token count: ~42,000 tokens"
+  },
+  {
+    "output_target": "production_report.md",
+    "section_or_line": "Supporting Data & Benchmarks (L14)",
+    "source_layer": "L4_WORKING",
+    "source_file": "upstream_stage/output",
+    "source_identifier": "concept_scoped",
+    "snippet": "- Scoped ICM context token count: ~4,900 tokens (88% reduction)"
+  },
+  {
+    "output_target": "production_report.md",
+    "section_or_line": "Supporting Data & Benchmarks (L15)",
+    "source_layer": "L4_WORKING",
+    "source_file": "upstream_stage/output",
+    "source_identifier": "concept_intervention",
+    "snippet": "- Human intervention curve: U-shaped (heavy at Stage 1 & Final Stage)."
+  }
+]

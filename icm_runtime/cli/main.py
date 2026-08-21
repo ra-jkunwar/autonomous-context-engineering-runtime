@@ -19,17 +19,24 @@ from icm_runtime.providers.mock_provider import MockLLMProvider
 from icm_runtime.providers.gemini_provider import GeminiProvider
 from icm_runtime.providers.anthropic_provider import AnthropicProvider
 from icm_runtime.providers.openai_provider import OpenAIProvider
+from icm_runtime.providers.ollama_provider import OllamaProvider
 
 console = Console()
 
 
-def get_provider(provider_name: str):
+def get_provider(
+    provider_name: str,
+    ollama_url: Optional[str] = None,
+    model: Optional[str] = None,
+):
     if provider_name == "gemini":
         return GeminiProvider()
     elif provider_name == "anthropic":
         return AnthropicProvider()
     elif provider_name == "openai":
         return OpenAIProvider()
+    elif provider_name == "ollama":
+        return OllamaProvider(base_url=ollama_url, default_model=model)
     return MockLLMProvider()
 
 
@@ -69,7 +76,11 @@ def cmd_run(args):
         console.print(f"[bold red]Workspace integrity check failed:[/bold red] {issues}")
         sys.exit(1)
 
-    provider = get_provider(args.provider)
+    provider = get_provider(
+        args.provider,
+        ollama_url=getattr(args, "ollama_url", None),
+        model=getattr(args, "model", None),
+    )
     mode = ExecutionMode.AUTONOMOUS if args.mode == "autonomous" else ExecutionMode.INTERACTIVE
 
     console.print(Panel.fit(f"[bold green]Running ICM Pipeline: {ws.name}[/bold green]\nMode: {mode.value} | Provider: {provider.__class__.__name__}"))
@@ -163,7 +174,9 @@ def main():
     p_run.add_argument("--workspace", "-w", default=".", help="Path to workspace root")
     p_run.add_argument("--objective", "-o", default="Execute production pipeline", help="Pipeline run objective")
     p_run.add_argument("--mode", "-m", choices=["autonomous", "interactive"], default="autonomous", help="Execution mode")
-    p_run.add_argument("--provider", "-p", choices=["mock", "gemini", "anthropic", "openai"], default="mock", help="LLM Provider")
+    p_run.add_argument("--provider", "-p", choices=["mock", "gemini", "anthropic", "openai", "ollama"], default="mock", help="LLM Provider")
+    p_run.add_argument("--ollama-url", "-u", default=None, help="Base URL for remote/local Ollama (e.g. http://192.168.1.50:11434)")
+    p_run.add_argument("--model", "-M", default=None, help="Model name (e.g. llama3.2, qwen2.5:32b, mistral, deepseek-r1)")
     p_run.add_argument("--no-cache", action="store_true", help="Disable incremental caching")
     p_run.set_defaults(func=cmd_run)
 

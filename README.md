@@ -62,6 +62,9 @@ python -m icm_runtime.cli.main validate
 # Execute autonomous production pipeline
 python -m icm_runtime.cli.main run --mode autonomous
 
+# Execute with remote or local Ollama
+python -m icm_runtime.cli.main run --provider ollama --ollama-url http://your-remote-ip:11434 --model llama3.2
+
 # View layer-by-layer token breakdown & efficiency
 python -m icm_runtime.cli.main stats
 ```
@@ -77,7 +80,7 @@ python -m icm_runtime.cli.main stats
   - `validation/`: 6-dimension validator engine, rule evaluators, failure classifier
   - `debugging/`: Provenance tracer, cross-stage auditor, interactive debugger
   - `self_healing/`: Supervisor, diagnoser, patcher, sandbox, longitudinal learning tracker
-  - `providers/`: Provider-agnostic engine (Gemini, Claude, OpenAI, Mock)
+  - `providers/`: Provider-agnostic engine (Gemini, Claude, OpenAI, Ollama, Mock)
   - `tools/`: Deterministic mechanical tool registry
   - `api/`: FastAPI REST endpoints and WebSocket manager
   - `cli/`: Rich CLI interface

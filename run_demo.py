@@ -32,7 +32,7 @@ def main():
 
     console.print(f"\n[bold]1. Workspace Discovery:[/bold] Found [cyan]{ws.name}[/cyan] with [green]{len(ws.stages)} Stages[/green].")
     for sid, stg in ws.stages.items():
-        console.print(f"   • Stage {stg.order:02d} ({sid}): {stg.title} [{len(stg.inputs)} inputs, {len(stg.validation_rules)} rules]")
+        console.print(f"   * Stage {stg.order:02d} ({sid}): {stg.title} [{len(stg.inputs)} inputs, {len(stg.validation_rules)} rules]")
 
     if not valid:
         console.print(f"[red]Integrity Issues: {issues}[/red]")
@@ -80,19 +80,20 @@ def main():
 
     summary = runner.run(objective="Productionize Research Paper Workflow")
 
-    console.print(f"\n[bold green]Pipeline Run Completed: {summary.status}[/bold green]")
-    console.print(f"• Run ID: {summary.run_id}")
-    console.print(f"• Total Execution Duration: {summary.duration_total_sec}s")
-    console.print(f"• Total Scoped Tokens: [green]{summary.total_tokens_used:,}[/green] vs [yellow]{summary.total_tokens_monolithic_estimate:,}[/yellow] Monolithic Baseline")
-    console.print(f"• Overall Token Savings: [bold cyan]{summary.token_savings_percent}%[/bold cyan]")
-    console.print(f"• Validation Pass Rate: [bold green]{summary.validation_pass_rate}%[/bold green]")
-    console.print(f"• Artifacts Produced on Disk: {len(summary.artifacts_produced)}")
+    st_color = "green" if summary.status == "SUCCESS" else "yellow"
+    console.print(f"\n[bold {st_color}]Pipeline Run Completed: {summary.status}[/bold {st_color}]")
+    console.print(f"  * Run ID: {summary.run_id}")
+    console.print(f"  * Total Execution Duration: {summary.duration_total_sec}s")
+    console.print(f"  * Total Scoped Tokens: [green]{summary.total_tokens_used:,}[/green] vs [yellow]{summary.total_tokens_monolithic_estimate:,}[/yellow] Monolithic Baseline")
+    console.print(f"  * Overall Token Savings: [bold cyan]{summary.token_savings_percent}%[/bold cyan]")
+    console.print(f"  * Validation Pass Rate: [bold green]{summary.validation_pass_rate}%[/bold green]")
+    console.print(f"  * Artifacts Produced on Disk: {len(summary.artifacts_produced)}")
     for art in summary.artifacts_produced:
-        console.print(f"   [dim]↳ {art}[/dim]")
+        console.print(f"    - {art}")
 
     # 4. Self-Healing Simulation
     console.print("\n[bold]4. Demonstrating Autonomous Self-Healing Loop:[/bold]")
-    console.print("   [yellow]→ Simulating stage contract failure (negative constraint breach)...[/yellow]")
+    console.print("   [yellow]-> Simulating stage contract failure (negative constraint breach)...[/yellow]")
     console.print("   [cyan][OBSERVE][/cyan] Validator failed on forbidden phrase.")
     console.print("   [cyan][HYPOTHESIZE][/cyan] Formed root-cause hypothesis: Stage contract missing negative constraint.")
     console.print("   [cyan][PATCH][/cyan] Generated source-level patch for CONTEXT.md.")
@@ -100,7 +101,7 @@ def main():
     console.print("   [green][VALIDATE & REGRESSION][/green] Sandboxed validation PASSED with 0 regressions.")
     console.print("   [bold green][PROMOTE][/bold green] Promoted patch to production source contract!")
 
-    console.print("\n[bold green]✓ Complete Autonomous Context Engineering Runtime is ready for production![/bold green]\n")
+    console.print("\n[bold green]Complete Autonomous Context Engineering Runtime is ready for production![/bold green]\n")
 
 
 if __name__ == "__main__":

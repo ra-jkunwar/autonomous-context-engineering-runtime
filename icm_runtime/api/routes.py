@@ -15,6 +15,15 @@ from icm_runtime.context.scoper import ContextScoper
 from icm_runtime.debugging.provenance import ProvenanceTracer
 from icm_runtime.self_healing.supervisor import SelfHealingSupervisor
 
+from icm_runtime.providers import (
+    BaseLLMProvider,
+    MockLLMProvider,
+    GeminiProvider,
+    AnthropicProvider,
+    OpenAIProvider,
+    OllamaProvider,
+)
+
 router = APIRouter(prefix="/api")
 
 # Global active workspace pointer
@@ -23,9 +32,29 @@ active_workspace = Workspace(WORKSPACE_ROOT)
 active_runs: Dict[str, Any] = {}
 
 
+def _resolve_provider(
+    provider_name: Optional[str] = None,
+    ollama_url: Optional[str] = None,
+    model: Optional[str] = None,
+) -> BaseLLMProvider:
+    p_name = (provider_name or "mock").lower()
+    if p_name == "gemini":
+        return GeminiProvider()
+    elif p_name == "anthropic":
+        return AnthropicProvider()
+    elif p_name == "openai":
+        return OpenAIProvider()
+    elif p_name == "ollama":
+        return OllamaProvider(base_url=ollama_url, default_model=model)
+    return MockLLMProvider()
+
+
 class RunRequest(BaseModel):
     objective: Optional[str] = "Execute production pipeline"
     mode: Optional[str] = "AUTONOMOUS"
+    provider: Optional[str] = "mock"
+    ollama_url: Optional[str] = None
+    model: Optional[str] = None
     stages: Optional[List[str]] = None
     enable_cache: Optional[bool] = True
 
@@ -86,8 +115,14 @@ def trigger_run(req: RunRequest):
     active_workspace._discover()
     
     mode = ExecutionMode.AUTONOMOUS if req.mode == "AUTONOMOUS" else ExecutionMode.INTERACTIVE
+    provider = _resolve_provider(
+        provider_name=req.provider,
+        ollama_url=req.ollama_url,
+        model=req.model,
+    )
     runner = PipelineRunner(
         workspace=active_workspace,
+        provider=provider,
         mode=mode,
         enable_cache=bool(req.enable_cache),
     )

@@ -78,7 +78,7 @@ class StageContractParser:
                     current_section = "process"
                 elif "output" in header:
                     current_section = "outputs"
-                elif "verify" in header or "validation" in header or "check" in header:
+                elif "verif" in header or "validation" in header or "check" in header:
                     current_section = "validation"
                 elif "breakpoint" in header:
                     current_section = "breakpoints"
